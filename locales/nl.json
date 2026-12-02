@@ -9,7 +9,8 @@
     "login": "E-mailadres of wachtwoord niet geaccepteerd. Gebruik de gegevens van de Ambientika-app.",
     "connect": "De Ambientika-cloud is niet bereikbaar: __message__",
     "otherAccount": "Deze unit hoort bij een ander Ambientika-account. Meld u aan met de gegevens waarmee de unit is toegevoegd.",
-    "slaveFilter": "Deze unit is een Slave: de filterteller kan niet op afstand worden gereset. Reset het filter bij de Master van de zone; de teller van een Slave wordt alleen gewist door de unit terug te zetten naar de fabrieksinstellingen."
+    "slaveFilter": "Deze unit is een Slave: de filterteller kan niet op afstand worden gereset. Reset het filter bij de Master van de zone; de teller van een Slave wordt alleen gewist door de unit terug te zetten naar de fabrieksinstellingen.",
+    "scheduleEmpty": "Het weekschema heeft nog geen schakeltijden. Stel ze in bij de instellingen van de Ambientika-app in Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, zelfde richting als Master",
     "slave_opposite_master": "Slave, tegengesteld aan Master",
     "not_configured": "Niet geconfigureerd"
+  },
+  "settings": {
+    "fan": "Ventilatorsnelheid",
+    "humidity": "Vochtigheidsniveau",
+    "title": "Weekschema",
+    "intro": "Het weekschema van de Ambientika-app kan niet vanuit Homey worden ingeschakeld. Stel je schakeltijden daarom hier in: Homey voert ze dan zelf uit.",
+    "how": "Zolang het schema aan staat, start het inschakelen in Homey de modus van het huidige schakeltijdstip en schakelt elk schakeltijdstip naar zijn modus. Een met de hand gewijzigde modus geldt tot het volgende schakeltijdstip. Een uitgeschakelde unit blijft uit.",
+    "unit": "Unit (Master van de zone)",
+    "enabled": "Weekschema aan",
+    "days": "ma,di,wo,do,vr,za,zo",
+    "emptyDay": "Geen schakeltijdstip op deze dag: het laatste schakeltijdstip ervoor blijft gelden.",
+    "time": "Tijd",
+    "mode": "Modus",
+    "unchanged": "ongewijzigd",
+    "fanAuto": "kiest de unit",
+    "add": "Schakeltijdstip toevoegen",
+    "remove": "Verwijderen",
+    "copy": "Deze dag kopiëren naar",
+    "copyWeekdays": "ma–vr",
+    "copyWeekend": "za–zo",
+    "copyAll": "alle dagen",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "unsaved": "Nog niet opgeslagen",
+    "saveError": "Opslaan niet gelukt:",
+    "duplicate": "Twee schakeltijden op hetzelfde tijdstip op deze dag. Wijzig er één.",
+    "noPoints": "Voeg minstens één schakeltijdstip toe. Zonder schakeltijdstip draait de unit bij inschakelen in de laatste modus.",
+    "noUnits": "Er is nog geen Master-unit in Homey. Voeg eerst je Ambientika-units toe; het schema wordt ingesteld bij de Master van elke zone."
   }
 }

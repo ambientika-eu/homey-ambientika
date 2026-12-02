@@ -35,6 +35,9 @@ class VentilationDriver extends Homey.Driver {
     flow.getActionCard('set_humidity_level').registerRunListener(async ({ device, humidity_level: level }) => device.setFromFlow({ ambientika_humidity_level: level }));
     flow.getActionCard('set_light_sensor').registerRunListener(async ({ device, light_sensor: level }) => device.setFromFlow({ ambientika_light_sensor: level }));
     flow.getActionCard('reset_filter').registerRunListener(async ({ device }) => device.resetFilter());
+    flow.getActionCard('schedule_start').registerRunListener(async ({ device }) => device.startSchedule());
+    flow.getActionCard('schedule_stop').registerRunListener(async ({ device }) => device.stopSchedule());
+    flow.getConditionCard('schedule_is_on').registerRunListener(async ({ device }) => device.scheduleIsOn());
   }
 
   /** Translates a CloudError of the sign-in into a message for the pairing screen. */

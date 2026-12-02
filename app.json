@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "eu.ambientika",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -768,6 +768,38 @@
             "filter": "driver_id=ventilation"
           }
         ]
+      },
+      {
+        "id": "schedule_is_on",
+        "title": {
+          "en": "The weekly schedule is on",
+          "de": "Der Wochenzeitplan ist aktiv",
+          "nl": "Het weekschema staat aan",
+          "it": "Il programma settimanale è attivo",
+          "fr": "Le programme hebdomadaire est actif",
+          "es": "El programa semanal está activo",
+          "da": "Ugeplanen er slået til",
+          "sv": "Veckoschemat är på",
+          "pl": "Harmonogram tygodniowy jest włączony"
+        },
+        "titleFormatted": {
+          "en": "The weekly schedule !{{is|is not}} on",
+          "de": "Der Wochenzeitplan !{{ist|ist nicht}} aktiv",
+          "nl": "Het weekschema !{{staat|staat niet}} aan",
+          "it": "Il programma settimanale !{{è|non è}} attivo",
+          "fr": "Le programme hebdomadaire !{{est|n'est pas}} actif",
+          "es": "El programa semanal !{{está|no está}} activo",
+          "da": "Ugeplanen !{{er|er ikke}} slået til",
+          "sv": "Veckoschemat !{{är|är inte}} på",
+          "pl": "Harmonogram tygodniowy !{{jest|nie jest}} włączony"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ventilation"
+          }
+        ]
       }
     ],
     "actions": [
@@ -1295,6 +1327,70 @@
           "da": "Først når filtrene er rengjort eller udskiftet.",
           "sv": "Först när filtren har rengjorts eller bytts.",
           "pl": "Dopiero po wyczyszczeniu lub wymianie filtrów."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ventilation"
+          }
+        ]
+      },
+      {
+        "id": "schedule_start",
+        "title": {
+          "en": "Start the weekly schedule",
+          "de": "Wochenzeitplan starten",
+          "nl": "Weekschema starten",
+          "it": "Avvia il programma settimanale",
+          "fr": "Démarrer le programme hebdomadaire",
+          "es": "Iniciar el programa semanal",
+          "da": "Start ugeplanen",
+          "sv": "Starta veckoschemat",
+          "pl": "Uruchom harmonogram tygodniowy"
+        },
+        "hint": {
+          "en": "Switches the unit on in the mode of the current switch time. The switch times are set in the settings of the Ambientika app in Homey.",
+          "de": "Schaltet das Gerät im Modus der aktuellen Schaltzeit ein. Die Schaltzeiten werden in den Einstellungen der Ambientika-App in Homey festgelegt.",
+          "nl": "Schakelt de unit in met de modus van het huidige schakeltijdstip. De schakeltijden stel je in bij de instellingen van de Ambientika-app in Homey.",
+          "it": "Accende l'unità nella modalità dell'orario di commutazione attuale. Gli orari si impostano nelle impostazioni dell'app Ambientika in Homey.",
+          "fr": "Met l'unité en marche dans le mode de l'horaire de commutation actuel. Les horaires se règlent dans les paramètres de l'app Ambientika dans Homey.",
+          "es": "Enciende la unidad en el modo de la hora de conmutación actual. Las horas se ajustan en la configuración de la app Ambientika en Homey.",
+          "da": "Tænder enheden i tilstanden for det aktuelle skiftetidspunkt. Skiftetidspunkterne indstilles i indstillingerne for Ambientika-appen i Homey.",
+          "sv": "Slår på aggregatet i läget för den aktuella kopplingstiden. Kopplingstiderna ställs in i inställningarna för Ambientika-appen i Homey.",
+          "pl": "Włącza urządzenie w trybie bieżącej godziny przełączenia. Godziny przełączeń ustawia się w ustawieniach aplikacji Ambientika w Homey."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ventilation"
+          }
+        ]
+      },
+      {
+        "id": "schedule_stop",
+        "title": {
+          "en": "Stop the weekly schedule",
+          "de": "Wochenzeitplan beenden",
+          "nl": "Weekschema stoppen",
+          "it": "Ferma il programma settimanale",
+          "fr": "Arrêter le programme hebdomadaire",
+          "es": "Detener el programa semanal",
+          "da": "Stop ugeplanen",
+          "sv": "Stoppa veckoschemat",
+          "pl": "Zatrzymaj harmonogram tygodniowy"
+        },
+        "hint": {
+          "en": "The unit keeps running in its current mode.",
+          "de": "Das Gerät läuft im aktuellen Modus weiter.",
+          "nl": "De unit blijft draaien in de huidige modus.",
+          "it": "L'unità continua a funzionare nella modalità attuale.",
+          "fr": "L'unité continue de fonctionner dans le mode actuel.",
+          "es": "La unidad sigue funcionando en el modo actual.",
+          "da": "Enheden kører videre i den aktuelle tilstand.",
+          "sv": "Aggregatet fortsätter i det aktuella läget.",
+          "pl": "Urządzenie pracuje dalej w bieżącym trybie."
         },
         "args": [
           {

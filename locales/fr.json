@@ -9,7 +9,8 @@
     "login": "Adresse e-mail ou mot de passe refusé. Utilisez les identifiants de l'app Ambientika.",
     "connect": "Le cloud Ambientika n'est pas joignable : __message__",
     "otherAccount": "Cette unité appartient à un autre compte Ambientika. Connectez-vous avec les identifiants utilisés pour l'ajouter.",
-    "slaveFilter": "Cette unité est un Slave : son compteur de filtre ne peut pas être réinitialisé à distance. Réinitialisez le filtre sur le Master de la zone ; le compteur d'un Slave n'est effacé que par une réinitialisation d'usine de l'unité."
+    "slaveFilter": "Cette unité est un Slave : son compteur de filtre ne peut pas être réinitialisé à distance. Réinitialisez le filtre sur le Master de la zone ; le compteur d'un Slave n'est effacé que par une réinitialisation d'usine de l'unité.",
+    "scheduleEmpty": "Le programme hebdomadaire n'a pas encore d'horaires de commutation. Réglez-les dans les paramètres de l'app Ambientika dans Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, même sens que le Master",
     "slave_opposite_master": "Slave, sens opposé au Master",
     "not_configured": "Non configuré"
+  },
+  "settings": {
+    "fan": "Vitesse du ventilateur",
+    "humidity": "Niveau d'humidité",
+    "title": "Programme hebdomadaire",
+    "intro": "Le programme hebdomadaire de l'app Ambientika ne peut pas être activé depuis Homey. Réglez ici vos horaires de commutation : Homey les exécute lui-même.",
+    "how": "Tant que le programme est actif, la mise en marche dans Homey démarre le mode de l'horaire actuel, et chaque horaire de commutation passe à son mode. Un mode changé à la main reste jusqu'à l'horaire suivant. Une unité à l'arrêt reste à l'arrêt.",
+    "unit": "Unité (Master de la zone)",
+    "enabled": "Programme hebdomadaire actif",
+    "days": "lun,mar,mer,jeu,ven,sam,dim",
+    "emptyDay": "Aucun horaire ce jour-là : le dernier horaire précédent reste valable.",
+    "time": "Heure",
+    "mode": "Mode",
+    "unchanged": "inchangé",
+    "fanAuto": "choisie par l'unité",
+    "add": "Ajouter un horaire",
+    "remove": "Supprimer",
+    "copy": "Copier ce jour sur",
+    "copyWeekdays": "lun–ven",
+    "copyWeekend": "sam–dim",
+    "copyAll": "tous les jours",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "unsaved": "Pas encore enregistré",
+    "saveError": "Impossible d'enregistrer :",
+    "duplicate": "Deux horaires à la même heure ce jour-là. Modifiez-en un.",
+    "noPoints": "Ajoutez au moins un horaire. Sans horaire, l'unité reprend son dernier mode à la mise en marche.",
+    "noUnits": "Il n'y a pas encore d'unité Master dans Homey. Ajoutez d'abord vos unités Ambientika ; le programme se règle sur le Master de chaque zone."
   }
 }

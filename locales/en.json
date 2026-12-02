@@ -9,7 +9,8 @@
     "login": "E-mail address or password not accepted. Please use the login of the Ambientika app.",
     "connect": "The Ambientika cloud cannot be reached: __message__",
     "otherAccount": "This unit belongs to another Ambientika account. Please sign in with the login under which the unit was added.",
-    "slaveFilter": "This unit is a Slave: its filter counter cannot be reset remotely. Reset the filter at the Master of its zone; the counter of a Slave is cleared only by a factory reset of the unit."
+    "slaveFilter": "This unit is a Slave: its filter counter cannot be reset remotely. Reset the filter at the Master of its zone; the counter of a Slave is cleared only by a factory reset of the unit.",
+    "scheduleEmpty": "The weekly schedule has no switch times yet. Please set them in the settings of the Ambientika app in Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, same direction as Master",
     "slave_opposite_master": "Slave, opposite direction to Master",
     "not_configured": "Not configured"
+  },
+  "settings": {
+    "fan": "Fan Speed",
+    "humidity": "Humidity Level",
+    "title": "Weekly schedule",
+    "intro": "The weekly schedule of the Ambientika app cannot be switched on from Homey. Set your switch times here: Homey then runs them itself.",
+    "how": "While the schedule is on, switching the unit on in Homey starts the mode of the current switch time, and every switch time sends its mode. A mode changed by hand holds until the next switch time. A unit that is off stays off.",
+    "unit": "Unit (Master of the zone)",
+    "enabled": "Weekly schedule on",
+    "days": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+    "emptyDay": "No switch time on this day: the last switch time before it continues.",
+    "time": "Time",
+    "mode": "Operating mode",
+    "unchanged": "unchanged",
+    "fanAuto": "chosen by the unit",
+    "add": "Add switch time",
+    "remove": "Remove",
+    "copy": "Copy this day to",
+    "copyWeekdays": "Mon–Fri",
+    "copyWeekend": "Sat–Sun",
+    "copyAll": "all days",
+    "save": "Save",
+    "saved": "Saved",
+    "unsaved": "Not saved yet",
+    "saveError": "Could not save:",
+    "duplicate": "Two switch times at the same time on this day. Please change one of them.",
+    "noPoints": "Add at least one switch time. Without one, switching on returns the unit to its last mode.",
+    "noUnits": "There is no Master unit in Homey yet. Please add your Ambientika units first; the schedule is set at the Master of each zone."
   }
 }

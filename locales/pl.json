@@ -9,7 +9,8 @@
     "login": "Nie zaakceptowano adresu e-mail lub hasła. Użyj danych z aplikacji Ambientika.",
     "connect": "Chmura Ambientika jest niedostępna: __message__",
     "otherAccount": "To urządzenie należy do innego konta Ambientika. Zaloguj się danymi, z którymi zostało dodane.",
-    "slaveFilter": "To urządzenie jest Slave: jego licznika filtra nie można wyzerować zdalnie. Wyzeruj filtr na Masterze strefy; licznik Slave kasuje się tylko po przywróceniu ustawień fabrycznych urządzenia."
+    "slaveFilter": "To urządzenie jest Slave: jego licznika filtra nie można wyzerować zdalnie. Wyzeruj filtr na Masterze strefy; licznik Slave kasuje się tylko po przywróceniu ustawień fabrycznych urządzenia.",
+    "scheduleEmpty": "Harmonogram tygodniowy nie ma jeszcze godzin przełączeń. Ustaw je w ustawieniach aplikacji Ambientika w Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, zgodnie z Master",
     "slave_opposite_master": "Slave, przeciwnie do Master",
     "not_configured": "Nieskonfigurowany"
+  },
+  "settings": {
+    "fan": "Prędkość wentylatora",
+    "humidity": "Poziom wilgotności",
+    "title": "Harmonogram tygodniowy",
+    "intro": "Harmonogramu tygodniowego z aplikacji Ambientika nie można włączyć z Homey. Ustaw tutaj godziny przełączeń: Homey wykona je sam.",
+    "how": "Dopóki harmonogram jest włączony, włączenie w Homey uruchamia tryb bieżącej godziny przełączenia, a każda godzina przełączenia przełącza na swój tryb. Tryb zmieniony ręcznie obowiązuje do następnej godziny przełączenia. Wyłączone urządzenie pozostaje wyłączone.",
+    "unit": "Urządzenie (Master strefy)",
+    "enabled": "Harmonogram tygodniowy włączony",
+    "days": "pon,wt,śr,czw,pt,sob,niedz",
+    "emptyDay": "Brak godziny przełączenia w tym dniu: obowiązuje ostatnia wcześniejsza godzina.",
+    "time": "Godzina",
+    "mode": "Tryb",
+    "unchanged": "bez zmian",
+    "fanAuto": "wybiera urządzenie",
+    "add": "Dodaj godzinę przełączenia",
+    "remove": "Usuń",
+    "copy": "Kopiuj ten dzień na",
+    "copyWeekdays": "pon–pt",
+    "copyWeekend": "sob–niedz",
+    "copyAll": "wszystkie dni",
+    "save": "Zapisz",
+    "saved": "Zapisano",
+    "unsaved": "Jeszcze nie zapisano",
+    "saveError": "Nie udało się zapisać:",
+    "duplicate": "Dwie godziny przełączenia o tej samej porze w tym dniu. Zmień jedną z nich.",
+    "noPoints": "Dodaj co najmniej jedną godzinę przełączenia. Bez niej urządzenie po włączeniu wraca do ostatniego trybu.",
+    "noUnits": "W Homey nie ma jeszcze urządzenia Master. Najpierw dodaj urządzenia Ambientika; harmonogram ustawia się na Masterze każdej strefy."
   }
 }

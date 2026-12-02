@@ -9,7 +9,8 @@
     "login": "E-postadress eller lösenord godtogs inte. Använd inloggningen till Ambientika-appen.",
     "connect": "Ambientika-molnet kan inte nås: __message__",
     "otherAccount": "Detta aggregat hör till ett annat Ambientika-konto. Logga in med inloggningen som aggregatet lades till med.",
-    "slaveFilter": "Detta aggregat är en Slave: dess filterräknare kan inte nollställas på distans. Nollställ filtret på zonens Master; en Slaves räknare raderas bara genom att aggregatet återställs till fabriksinställningar."
+    "slaveFilter": "Detta aggregat är en Slave: dess filterräknare kan inte nollställas på distans. Nollställ filtret på zonens Master; en Slaves räknare raderas bara genom att aggregatet återställs till fabriksinställningar.",
+    "scheduleEmpty": "Veckoschemat har ännu inga kopplingstider. Ställ in dem i inställningarna för Ambientika-appen i Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, samma riktning som Master",
     "slave_opposite_master": "Slave, motsatt riktning mot Master",
     "not_configured": "Inte konfigurerad"
+  },
+  "settings": {
+    "fan": "Fläkthastighet",
+    "humidity": "Fuktnivå",
+    "title": "Veckoschema",
+    "intro": "Veckoschemat i Ambientika-appen kan inte slås på från Homey. Ställ därför in dina kopplingstider här: Homey kör dem själv.",
+    "how": "Så länge schemat är på startar påslagning i Homey läget för den aktuella kopplingstiden, och varje kopplingstid växlar till sitt läge. Ett läge som ändrats för hand gäller till nästa kopplingstid. Ett avstängt aggregat förblir avstängt.",
+    "unit": "Aggregat (zonens Master)",
+    "enabled": "Veckoschema på",
+    "days": "mån,tis,ons,tor,fre,lör,sön",
+    "emptyDay": "Ingen kopplingstid denna dag: den senaste kopplingstiden innan gäller fortfarande.",
+    "time": "Tid",
+    "mode": "Läge",
+    "unchanged": "oförändrad",
+    "fanAuto": "väljer aggregatet",
+    "add": "Lägg till kopplingstid",
+    "remove": "Ta bort",
+    "copy": "Kopiera denna dag till",
+    "copyWeekdays": "mån–fre",
+    "copyWeekend": "lör–sön",
+    "copyAll": "alla dagar",
+    "save": "Spara",
+    "saved": "Sparat",
+    "unsaved": "Inte sparat än",
+    "saveError": "Kunde inte spara:",
+    "duplicate": "Två kopplingstider vid samma tid denna dag. Ändra en av dem.",
+    "noPoints": "Lägg till minst en kopplingstid. Utan kopplingstid går aggregatet i senaste läget när det slås på.",
+    "noUnits": "Det finns ännu inget Master-aggregat i Homey. Lägg först till dina Ambientika-aggregat; schemat ställs in på Mastern i varje zon."
   }
 }

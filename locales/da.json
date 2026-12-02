@@ -9,7 +9,8 @@
     "login": "E-mailadresse eller adgangskode ikke accepteret. Brug login til Ambientika-appen.",
     "connect": "Ambientika-skyen kan ikke nås: __message__",
     "otherAccount": "Denne enhed hører til en anden Ambientika-konto. Log ind med det login, enheden blev tilføjet med.",
-    "slaveFilter": "Denne enhed er en Slave: dens filtertæller kan ikke nulstilles på afstand. Nulstil filteret på zonens Master; en Slaves tæller slettes kun ved at nulstille enheden til fabriksindstillinger."
+    "slaveFilter": "Denne enhed er en Slave: dens filtertæller kan ikke nulstilles på afstand. Nulstil filteret på zonens Master; en Slaves tæller slettes kun ved at nulstille enheden til fabriksindstillinger.",
+    "scheduleEmpty": "Ugeplanen har endnu ingen skiftetidspunkter. Indstil dem i indstillingerne for Ambientika-appen i Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, samme retning som Master",
     "slave_opposite_master": "Slave, modsat retning af Master",
     "not_configured": "Ikke konfigureret"
+  },
+  "settings": {
+    "fan": "Ventilatorhastighed",
+    "humidity": "Fugtniveau",
+    "title": "Ugeplan",
+    "intro": "Ugeplanen i Ambientika-appen kan ikke slås til fra Homey. Indstil derfor dine skiftetidspunkter her: Homey udfører dem selv.",
+    "how": "Så længe planen er slået til, starter tænding i Homey tilstanden for det aktuelle skiftetidspunkt, og hvert skiftetidspunkt skifter til sin tilstand. En tilstand ændret manuelt gælder til næste skiftetidspunkt. En slukket enhed forbliver slukket.",
+    "unit": "Enhed (zonens Master)",
+    "enabled": "Ugeplan slået til",
+    "days": "man,tir,ons,tor,fre,lør,søn",
+    "emptyDay": "Intet skiftetidspunkt denne dag: det sidste skiftetidspunkt før gælder fortsat.",
+    "time": "Tid",
+    "mode": "Tilstand",
+    "unchanged": "uændret",
+    "fanAuto": "vælger enheden",
+    "add": "Tilføj skiftetidspunkt",
+    "remove": "Fjern",
+    "copy": "Kopiér denne dag til",
+    "copyWeekdays": "man–fre",
+    "copyWeekend": "lør–søn",
+    "copyAll": "alle dage",
+    "save": "Gem",
+    "saved": "Gemt",
+    "unsaved": "Endnu ikke gemt",
+    "saveError": "Kunne ikke gemme:",
+    "duplicate": "To skiftetidspunkter på samme tid denne dag. Ret et af dem.",
+    "noPoints": "Tilføj mindst ét skiftetidspunkt. Uden skiftetidspunkt kører enheden i sidste tilstand, når den tændes.",
+    "noUnits": "Der er endnu ingen Master-enhed i Homey. Tilføj først dine Ambientika-enheder; planen indstilles på Masteren i hver zone."
   }
 }

@@ -50,10 +50,30 @@ function createHomey(language = 'en') {
   for (const kind of Object.keys(driverCards)) for (const c of (APP.flow && APP.flow[kind]) || []) driverCards[kind].add(c.id);
   const triggered = [];
   const runListeners = {};
+  const settingListeners = new Set();
+  const timers = new Set();
   const homey = {
     settings: {
       get: (k) => (settings.has(k) ? JSON.parse(settings.get(k)) : null),
-      set: (k, v) => settings.set(k, JSON.stringify(v)),
+      set: (k, v) => {
+        settings.set(k, JSON.stringify(v));
+        for (const fn of settingListeners) fn(k);
+      },
+      on: (event, fn) => {
+        if (event !== 'set') throw new Error(`settings event ${event} not used`);
+        settingListeners.add(fn);
+      },
+      off: (event, fn) => settingListeners.delete(fn),
+    },
+    clock: { timezone: 'Europe/Rome', getTimezone() { return this.timezone; } },
+    setInterval(fn, ms) {
+      const t = setInterval(fn, ms);
+      timers.add(t);
+      return t;
+    },
+    clearInterval(t) {
+      clearInterval(t);
+      timers.delete(t);
     },
     __(key, tokens) {
       const text = lookup(locale, key);

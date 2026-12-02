@@ -263,6 +263,7 @@ write('drivers/ventilation/driver.flow.compose.json', {
     { id: 'air_quality_worse_than', title: tr('condAirTitle'), titleFormatted: tr('condAir'), args: [dropdown('air_quality', fromH((h) => h.aq_name), 'aq', AIRS.slice(0, 4))] },
     { id: 'filter_status_is', title: tr('condFilterTitle'), titleFormatted: tr('condFilter'), args: [dropdown('filter_status', fromH((h) => h.filter_name), 'filter', FILTERS)] },
     { id: 'is_night', title: tr('condNightTitle'), titleFormatted: tr('condNight') },
+    { id: 'schedule_is_on', title: tr('condScheduleTitle'), titleFormatted: tr('condSchedule') },
   ],
   actions: [
     { id: 'set_operating_mode', title: tr('actModeTitle'), titleFormatted: tr('actMode'), args: [dropdown('mode', 'argMode', 'mode', MODES)] },
@@ -270,16 +271,27 @@ write('drivers/ventilation/driver.flow.compose.json', {
     { id: 'set_humidity_level', title: tr('actHumTitle'), titleFormatted: tr('actHum'), args: [dropdown('humidity_level', fromH((h) => h.hum_name), 'hum', HUMS)] },
     { id: 'set_light_sensor', title: tr('actLightTitle'), titleFormatted: tr('actLight'), args: [dropdown('light_sensor', fromH((h) => h.light_name), 'light', LIGHTS)] },
     { id: 'reset_filter', title: tr('actReset'), hint: tr('actResetHint') },
+    { id: 'schedule_start', title: tr('actScheduleStart'), hint: tr('actScheduleStartHint') },
+    { id: 'schedule_stop', title: tr('actScheduleStop'), hint: tr('actScheduleStopHint') },
   ],
 });
 
 // ------------------------------------------------------------------ locales (runtime texts)
 const RUNTIME = {
-  errors: { slave: 'errSlave', offline: 'errOffline', rejected: 'errRejected', unit: 'errUnit', removed: 'errRemoved', command: 'errCommand', login: 'errLogin', connect: 'errConnect', otherAccount: 'errOtherAccount', slaveFilter: 'slaveFilter' },
+  errors: { slave: 'errSlave', offline: 'errOffline', rejected: 'errRejected', unit: 'errUnit', removed: 'errRemoved', command: 'errCommand', login: 'errLogin', connect: 'errConnect', otherAccount: 'errOtherAccount', slaveFilter: 'slaveFilter', scheduleEmpty: 'errScheduleEmpty' },
+  // texts of the page of the weekly schedule (settings/index.html)
+  settings: {
+    title: 'stTitle', intro: 'stIntro', how: 'stHow', unit: 'stUnit', enabled: 'stEnabled', days: 'stDays', emptyDay: 'stEmptyDay',
+    time: 'stTime', mode: 'argMode', unchanged: 'stUnchanged', fanAuto: 'stFanAuto', add: 'stAdd', remove: 'stRemove', copy: 'stCopy',
+    copyWeekdays: 'stCopyWeekdays', copyWeekend: 'stCopyWeekend', copyAll: 'stCopyAll', save: 'stSave', saved: 'stSaved', unsaved: 'stUnsaved',
+    saveError: 'stSaveError', duplicate: 'stDuplicate', noPoints: 'stNoPoints', noUnits: 'stNoUnits',
+  },
 };
 for (const l of LANGS) {
   const out = { errors: {}, mode: H[l].mode, fan: H[l].fan, humidity: H[l].hum, light: H[l].light, air_quality: H[l].aq, filter: H[l].filter, role: H[l].role };
   for (const [k, key] of Object.entries(RUNTIME.errors)) out.errors[k] = T[key][l];
+  out.settings = { fan: H[l].fan_name, humidity: H[l].hum_name };
+  for (const [k, key] of Object.entries(RUNTIME.settings)) out.settings[k] = T[key][l];
   write(`locales/${l}.json`, out);
 }
 console.log('compose files written');

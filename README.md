@@ -8,7 +8,7 @@ The app signs in to the Ambientika cloud with the e-mail address and password of
 
 | In Homey | |
 | --- | --- |
-| On / off | Off is the mode Off; on returns to the last mode (Smart when there is none) |
+| On / off | Off is the mode Off; on returns to the last mode (Smart when there is none), or starts the current switch time of the weekly schedule |
 | Operating mode | Smart, Auto, manual heat recovery, Night, Away, Surveillance, timed exhaust, exhaust, intake, flow Master → Slave, flow Slave → Master, Off |
 | Fan speed | Low, Medium, High. In Smart, Auto, Night, Away and Surveillance the unit chooses the speed itself; a fixed speed switches it to manual heat recovery |
 | Humidity level | Dry, Normal, Moist |
@@ -16,7 +16,19 @@ The app signs in to the Ambientika cloud with the e-mail address and password of
 | Sensors | Temperature and humidity (checked for plausibility, and averaged over 30 minutes), air quality, filter status, humidity alarm, night detected by the light sensor |
 | Maintenance | Reset the filter counter (Master); the reset is checked against the status the unit reports afterwards |
 
-Flow cards: triggers for operating mode, air quality, filter status and night/day; conditions for operating mode, air quality, filter status and night; actions for operating mode, fan speed, humidity level, light sensor and filter reset.
+Flow cards: triggers for operating mode, air quality, filter status and night/day; conditions for operating mode, air quality, filter status, night and weekly schedule; actions for operating mode, fan speed, humidity level, light sensor, filter reset and starting/stopping the weekly schedule.
+
+### Weekly schedule (since 1.2.0)
+
+The weekly schedule of the Ambientika app ("Scheduled") runs in the Master unit; the cloud interface has no command to switch it on. So Homey keeps a weekly schedule of its own, set in the app settings (Homey: Apps › Ambientika › Configure): switch times per weekday, each with an operating mode and, where it applies, a fan speed and humidity level.
+
+- Switching the unit **on** in Homey while the schedule is on starts the mode of the current switch time (instead of the last mode).
+- While the unit runs, every switch time sends its mode. A mode changed by hand holds until the next switch time.
+- A unit that is **off** stays off; switch times that pass meanwhile are skipped. Switched on outside Homey, it keeps its mode until the next switch time.
+- A switch time holds until the next one, also across midnight and the week. Times are in the time zone of Homey.
+- Flow cards: start the weekly schedule (switches the unit on), stop it (the unit keeps running), condition "the weekly schedule is on".
+
+Use either this schedule or the one of the Ambientika app for a unit, not both.
 
 A unit that runs as a **Slave** follows the Master of its zone. Homey shows its sensors and the mode of its Master; settings are changed at the Master.
 

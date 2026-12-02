@@ -5,6 +5,7 @@ const { CloudError } = require('../../lib/cloud');
 const { isSlave } = require('../../lib/account');
 const { capabilityValues, FROM_ID } = require('../../lib/values');
 const CAPS = require('../../lib/capabilities.json');
+const { currentPoint, pointKey, valuesOf, SCHEDULE_TIMING } = require('../../lib/schedule');
 
 /** Capabilities Homey can set, and the setting of the command each one stands for. */
 const SETTERS = {
@@ -26,6 +27,11 @@ class VentilationDevice extends Homey.Device {
     this.listening = new Set();
     this.listen();
     this.connect();
+    this.homey.app.publishUnits();
+  }
+
+  async onRenamed() {
+    this.homey.app.publishUnits();
   }
 
   /** A device added with an earlier version of the app gets the capabilities that came later. */
@@ -82,6 +88,7 @@ class VentilationDevice extends Homey.Device {
     const username = this.getStore().username;
     if (this.account) this.account.unregister(this.serial);
     this.homey.app.releaseAccount(username);
+    this.homey.app.publishUnits();
   }
 
   get slave() {
@@ -158,6 +165,7 @@ class VentilationDevice extends Homey.Device {
     const roleId = (this.driver.constructor.ROLE_IDS || {})[role];
     await this.setSettings({ role: roleId ? this.homey.__(`role.${roleId}`) : role }).catch(this.error);
     if (wasSlave && !this.slave) await this.becomeMaster();
+    this.homey.app.publishUnits();
   }
 
   async becomeMaster() {
@@ -179,12 +187,37 @@ class VentilationDevice extends Homey.Device {
 
   /**
    * Sends what was set in Homey to the unit.
+   * Switching on a unit that is off while its weekly schedule is on starts the current switch time.
    *
    * @param {object} values capability id -> new value
    */
   async set(values) {
     if (this.slave) throw new Error(this.homey.__('errors.slave'));
     if (!this.account) throw new Error(this.homey.__('errors.rejected'));
+    let point = null;
+    if (values.onoff === true && values.ambientika_operating_mode === undefined && this.getCapabilityValue('ambientika_operating_mode') === 'off') {
+      point = this.scheduledPoint();
+      if (point) {
+        const rest = { ...values };
+        delete rest.onoff;
+        values = { ...valuesOf(point), ...rest };
+      }
+    }
+    if (!point) {
+      await this.send(values);
+      return;
+    }
+    this.scheduleBusy = true;
+    try {
+      await this.send(values);
+      await this.setStoreValue('scheduleKey', pointKey(point)).catch(this.error);
+      this.log(`Switched on with the weekly schedule: ${point.t} ${point.mode}`);
+    } finally {
+      this.scheduleBusy = false;
+    }
+  }
+
+  async send(values) {
     const wanted = {};
     for (const [cap, value] of Object.entries(values)) {
       const setter = SETTERS[cap];
@@ -198,6 +231,79 @@ class VentilationDevice extends Homey.Device {
     } catch (e) {
       throw this.userError(e);
     }
+  }
+
+  // ---------------------------------------------------------------- weekly schedule (lib/schedule.js)
+
+  /** The switch time that holds now, or null when the weekly schedule is off or empty. */
+  scheduledPoint(schedule = this.homey.app.scheduleOf(this.serial)) {
+    if (!schedule.enabled || schedule.points.length === 0) return null;
+    return currentPoint(schedule.points, this.homey.app.localNow());
+  }
+
+  /**
+   * Called every half minute and when the schedule was saved: a switch time that has come is sent.
+   * While the unit is off, switch times are only noted, so that switching it on
+   * outside Homey does not start a switch time that is already over.
+   */
+  async scheduleTick() {
+    if (this.deleted || this.slave || !this.account || this.scheduleBusy) return;
+    const point = this.scheduledPoint();
+    const last = this.getStore().scheduleKey || null;
+    if (!point) {
+      if (last !== null) await this.setStoreValue('scheduleKey', null);
+      return;
+    }
+    const key = pointKey(point);
+    if (key === last) return;
+    const mode = this.getCapabilityValue('ambientika_operating_mode');
+    if (mode === null) return; // no status yet
+    if (mode === 'off') {
+      await this.setStoreValue('scheduleKey', key);
+      return;
+    }
+    if (Date.now() < (this.scheduleRetryAt || 0)) return;
+    this.scheduleBusy = true;
+    try {
+      await this.send(valuesOf(point));
+      await this.setStoreValue('scheduleKey', key);
+      this.scheduleRetryAt = 0;
+      this.log(`Weekly schedule: ${point.t} ${point.mode}${point.fan ? ` ${point.fan}` : ''}${point.hum ? ` ${point.hum}` : ''}`);
+    } catch (e) {
+      this.scheduleRetryAt = Date.now() + SCHEDULE_TIMING.retryS * 1000;
+      this.error(`Weekly schedule: ${point.t} ${point.mode} not sent, next try in ${SCHEDULE_TIMING.retryS} s:`, e && e.message);
+    } finally {
+      this.scheduleBusy = false;
+    }
+  }
+
+  /** Flow action: switches the weekly schedule on and starts the current switch time (the unit is switched on). */
+  async startSchedule() {
+    if (this.slave) throw new Error(this.homey.__('errors.slave'));
+    if (!this.account) throw new Error(this.homey.__('errors.rejected'));
+    const schedule = this.homey.app.scheduleOf(this.serial);
+    const point = this.scheduledPoint({ ...schedule, enabled: true });
+    if (!point) throw new Error(this.homey.__('errors.scheduleEmpty'));
+    this.scheduleBusy = true;
+    try {
+      this.homey.app.setScheduleEnabled(this.serial, true);
+      await this.send(valuesOf(point));
+      await this.setStoreValue('scheduleKey', pointKey(point));
+      this.log(`Weekly schedule started: ${point.t} ${point.mode}`);
+    } finally {
+      this.scheduleBusy = false;
+    }
+  }
+
+  /** Flow action: switches the weekly schedule off; the unit keeps running as it is. */
+  async stopSchedule() {
+    if (this.slave) throw new Error(this.homey.__('errors.slave'));
+    this.homey.app.setScheduleEnabled(this.serial, false);
+    await this.setStoreValue('scheduleKey', null);
+  }
+
+  scheduleIsOn() {
+    return this.homey.app.scheduleOf(this.serial).enabled;
   }
 
   async resetFilter() {

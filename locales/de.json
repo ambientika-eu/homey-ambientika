@@ -9,7 +9,8 @@
     "login": "E-Mail-Adresse oder Passwort nicht angenommen. Bitte die Zugangsdaten der Ambientika App verwenden.",
     "connect": "Die Ambientika-Cloud ist nicht erreichbar: __message__",
     "otherAccount": "Dieses Gerät gehört zu einem anderen Ambientika-Konto. Bitte mit den Zugangsdaten anmelden, mit denen das Gerät hinzugefügt wurde.",
-    "slaveFilter": "Dieses Gerät ist ein Slave: Sein Filterzähler lässt sich nicht aus der Ferne zurücksetzen. Bitte den Filter am Master der Zone zurücksetzen; der Zähler eines Slaves wird nur durch das Zurücksetzen des Geräts auf Werkseinstellungen gelöscht."
+    "slaveFilter": "Dieses Gerät ist ein Slave: Sein Filterzähler lässt sich nicht aus der Ferne zurücksetzen. Bitte den Filter am Master der Zone zurücksetzen; der Zähler eines Slaves wird nur durch das Zurücksetzen des Geräts auf Werkseinstellungen gelöscht.",
+    "scheduleEmpty": "Der Wochenzeitplan hat noch keine Schaltzeiten. Bitte in den Einstellungen der Ambientika-App in Homey festlegen."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, gleichläufig zum Master",
     "slave_opposite_master": "Slave, gegenläufig zum Master",
     "not_configured": "Nicht konfiguriert"
+  },
+  "settings": {
+    "fan": "Lüfterstufe",
+    "humidity": "Feuchtestufe",
+    "title": "Wochenzeitplan",
+    "intro": "Der Wochenzeitplan der Ambientika App lässt sich aus Homey nicht einschalten. Legen Sie Ihre Schaltzeiten deshalb hier fest: Homey führt sie dann selbst aus.",
+    "how": "Solange der Zeitplan aktiv ist, startet das Einschalten in Homey den Modus der aktuellen Schaltzeit, und jede Schaltzeit schaltet in ihren Modus. Ein von Hand geänderter Modus gilt bis zur nächsten Schaltzeit. Ein ausgeschaltetes Gerät bleibt aus.",
+    "unit": "Gerät (Master der Zone)",
+    "enabled": "Wochenzeitplan aktiv",
+    "days": "Mo,Di,Mi,Do,Fr,Sa,So",
+    "emptyDay": "An diesem Tag keine Schaltzeit: Die letzte Schaltzeit davor gilt weiter.",
+    "time": "Uhrzeit",
+    "mode": "Modus",
+    "unchanged": "unverändert",
+    "fanAuto": "wählt das Gerät",
+    "add": "Schaltzeit hinzufügen",
+    "remove": "Entfernen",
+    "copy": "Diesen Tag kopieren auf",
+    "copyWeekdays": "Mo–Fr",
+    "copyWeekend": "Sa–So",
+    "copyAll": "alle Tage",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "unsaved": "Noch nicht gespeichert",
+    "saveError": "Speichern nicht möglich:",
+    "duplicate": "Zwei Schaltzeiten zur selben Uhrzeit an diesem Tag. Bitte eine davon ändern.",
+    "noPoints": "Bitte mindestens eine Schaltzeit hinzufügen. Ohne Schaltzeit läuft das Gerät beim Einschalten im letzten Modus.",
+    "noUnits": "In Homey ist noch kein Master-Gerät. Bitte zuerst die Ambientika-Geräte hinzufügen; der Zeitplan wird am Master jeder Zone festgelegt."
   }
 }

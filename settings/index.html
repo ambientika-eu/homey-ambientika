@@ -1,0 +1,342 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .wrap { padding: 0 0 24px; }
+    .intro { margin: 0 0 8px; }
+    .small { font-size: 13px; opacity: 0.75; margin: 0 0 16px; line-height: 1.4; }
+    .row-inline { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+    .row-inline input[type=checkbox] { width: 20px; height: 20px; margin: 0; }
+    .warn { color: #b45309; font-size: 13px; margin: 4px 0 0; }
+    .err { color: #c0392b; font-size: 13px; margin: 8px 0 0; }
+    .days { display: flex; gap: 4px; margin: 16px 0 12px; flex-wrap: wrap; }
+    .days button { flex: 1 1 0; min-width: 40px; padding: 8px 0; border: 1px solid rgba(128,128,128,0.4); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+    .days button .n { display: block; font-size: 11px; opacity: 0.6; }
+    .days button.sel { background: #2C5D8F; border-color: #2C5D8F; color: #fff; }
+    .days button.sel .n { opacity: 0.85; }
+    .point { border: 1px solid rgba(128,128,128,0.3); border-radius: 10px; padding: 10px; margin: 0 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+    .point .full { grid-column: 1 / -1; }
+    .point label { display: block; font-size: 11px; opacity: 0.7; margin: 0 0 2px; }
+    .point input, .point select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid rgba(128,128,128,0.45); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 14px; }
+    .point select:disabled { opacity: 0.55; }
+    .point .remove { justify-self: end; align-self: start; border: 0; background: transparent; color: #c0392b; font: inherit; font-size: 13px; padding: 2px 0; cursor: pointer; }
+    .point.dup { border-color: #c0392b; }
+    .empty { font-size: 13px; opacity: 0.75; margin: 4px 0 12px; }
+    .btn { border: 1px solid #2C5D8F; color: #2C5D8F; background: transparent; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+    .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; }
+    .copy .btn { padding: 4px 10px; font-size: 13px; }
+    .save { margin: 20px 0 0; display: flex; align-items: center; gap: 12px; }
+    .save .primary { background: #2C5D8F; color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font: inherit; font-size: 15px; cursor: pointer; }
+    .save .primary:disabled { opacity: 0.45; cursor: default; }
+    .status { font-size: 13px; opacity: 0.8; }
+    select.unit { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid rgba(128,128,128,0.45); background: transparent; color: inherit; font: inherit; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="homey-title" id="title"></h1>
+    <p class="homey-subtitle intro" id="intro"></p>
+    <p class="small" id="how"></p>
+
+    <p id="noUnits" class="hidden"></p>
+
+    <div id="editor" class="hidden">
+      <label class="homey-form-label" for="unit" id="unitLabel"></label>
+      <select id="unit" class="unit homey-form-select"></select>
+
+      <div class="row-inline">
+        <input type="checkbox" id="enabled">
+        <label for="enabled" id="enabledLabel"></label>
+      </div>
+      <p class="warn hidden" id="noPoints"></p>
+
+      <div class="days" id="days"></div>
+      <div id="points"></div>
+      <p class="empty hidden" id="emptyDay"></p>
+      <p class="err hidden" id="duplicate"></p>
+      <button class="btn" id="add" type="button"></button>
+
+      <div class="copy">
+        <span id="copyLabel"></span>
+        <button class="btn" type="button" data-copy="0,1,2,3,4" id="copyWeekdays"></button>
+        <button class="btn" type="button" data-copy="5,6" id="copyWeekend"></button>
+        <button class="btn" type="button" data-copy="0,1,2,3,4,5,6" id="copyAll"></button>
+      </div>
+
+      <div class="save">
+        <button class="primary" id="save" type="button"></button>
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // Kept in step with lib/schedule.js
+    var MODES = ['smart', 'auto', 'manual_heat_recovery', 'night', 'away_home', 'surveillance', 'timed_expulsion', 'expulsion', 'intake', 'master_slave_flow', 'slave_master_flow'];
+    var FAN_MODES = ['manual_heat_recovery', 'timed_expulsion', 'expulsion', 'intake', 'master_slave_flow', 'slave_master_flow'];
+    var FANS = ['low', 'medium', 'high'];
+    var HUMS = ['dry', 'normal', 'moist'];
+
+    function onHomeyReady(Homey) {
+      var T = function (key) { return Homey.__(key); };
+      var $ = function (id) { return document.getElementById(id); };
+      var DAYS = T('settings.days').split(',');
+      var state = { units: [], all: {}, serial: null, day: (new Date().getDay() + 6) % 7, dirty: false };
+
+      $('title').textContent = T('settings.title');
+      $('intro').textContent = T('settings.intro');
+      $('how').textContent = T('settings.how');
+      $('noUnits').textContent = T('settings.noUnits');
+      $('unitLabel').textContent = T('settings.unit');
+      $('enabledLabel').textContent = T('settings.enabled');
+      $('noPoints').textContent = T('settings.noPoints');
+      $('emptyDay').textContent = T('settings.emptyDay');
+      $('duplicate').textContent = T('settings.duplicate');
+      $('add').textContent = '+ ' + T('settings.add');
+      $('copyLabel').textContent = T('settings.copy') + ':';
+      $('copyWeekdays').textContent = T('settings.copyWeekdays');
+      $('copyWeekend').textContent = T('settings.copyWeekend');
+      $('copyAll').textContent = T('settings.copyAll');
+      $('save').textContent = T('settings.save');
+
+      function minutes(t) {
+        var m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
+        return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
+      }
+      function current() {
+        var one = state.all[state.serial];
+        if (!one || typeof one !== 'object') one = state.all[state.serial] = { enabled: false, points: [] };
+        if (!Array.isArray(one.points)) one.points = [];
+        return one;
+      }
+      function dayPoints(day) {
+        return current().points.filter(function (p) { return p.d === day; })
+          .sort(function (a, b) { return minutes(a.t) - minutes(b.t); });
+      }
+      function duplicates(day) {
+        var seen = {};
+        var dup = {};
+        dayPoints(day).forEach(function (p) {
+          if (seen[p.t]) dup[p.t] = true;
+          seen[p.t] = true;
+        });
+        return dup;
+      }
+      function anyDuplicate() {
+        for (var d = 0; d < 7; d++) if (Object.keys(duplicates(d)).length > 0) return true;
+        return false;
+      }
+      function setStatus(text) {
+        $('status').textContent = text || '';
+      }
+      function changed() {
+        state.dirty = true;
+        setStatus(T('settings.unsaved'));
+        render();
+      }
+      function option(select, value, label, selected) {
+        var o = document.createElement('option');
+        o.value = value;
+        o.textContent = label;
+        if (selected) o.selected = true;
+        select.appendChild(o);
+      }
+      function field(labelText, control) {
+        var box = document.createElement('div');
+        var l = document.createElement('label');
+        l.textContent = labelText;
+        box.appendChild(l);
+        box.appendChild(control);
+        return box;
+      }
+
+      function renderDays() {
+        var box = $('days');
+        box.innerHTML = '';
+        DAYS.forEach(function (name, d) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = d === state.day ? 'sel' : '';
+          b.textContent = name;
+          var n = document.createElement('span');
+          n.className = 'n';
+          n.textContent = String(dayPoints(d).length);
+          b.appendChild(n);
+          b.onclick = function () { state.day = d; render(); };
+          box.appendChild(b);
+        });
+      }
+
+      function renderPoints() {
+        var box = $('points');
+        box.innerHTML = '';
+        var list = dayPoints(state.day);
+        var dup = duplicates(state.day);
+        list.forEach(function (p) {
+          var card = document.createElement('div');
+          card.className = 'point' + (dup[p.t] ? ' dup' : '');
+
+          var time = document.createElement('input');
+          time.type = 'time';
+          time.step = 60;
+          time.value = p.t;
+          time.onchange = function () { if (minutes(time.value) >= 0) { p.t = time.value; changed(); } };
+
+          var mode = document.createElement('select');
+          MODES.forEach(function (id) { option(mode, id, T('mode.' + id), id === p.mode); });
+          mode.onchange = function () {
+            p.mode = mode.value;
+            if (FAN_MODES.indexOf(p.mode) < 0) delete p.fan;
+            else if (!p.fan) p.fan = 'medium';
+            changed();
+          };
+
+          var fan = document.createElement('select');
+          if (FAN_MODES.indexOf(p.mode) >= 0) {
+            FANS.forEach(function (id) { option(fan, id, T('fan.' + id), id === (p.fan || 'medium')); });
+          } else {
+            option(fan, '', T('settings.fanAuto'), true);
+            fan.disabled = true;
+          }
+          fan.onchange = function () { p.fan = fan.value; changed(); };
+
+          var hum = document.createElement('select');
+          option(hum, '', T('settings.unchanged'), !p.hum);
+          HUMS.forEach(function (id) { option(hum, id, T('humidity.' + id), id === p.hum); });
+          hum.onchange = function () { if (hum.value) p.hum = hum.value; else delete p.hum; changed(); };
+
+          var remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'remove';
+          remove.textContent = T('settings.remove');
+          remove.onclick = function () {
+            var all = current().points;
+            all.splice(all.indexOf(p), 1);
+            changed();
+          };
+
+          card.appendChild(field(T('settings.time'), time));
+          card.appendChild(remove);
+          var modeBox = field(T('settings.mode'), mode);
+          modeBox.className = 'full';
+          card.appendChild(modeBox);
+          card.appendChild(field(T('settings.fan'), fan));
+          card.appendChild(field(T('settings.humidity'), hum));
+          box.appendChild(card);
+        });
+        $('emptyDay').classList.toggle('hidden', list.length > 0);
+        $('duplicate').classList.toggle('hidden', Object.keys(dup).length === 0);
+      }
+
+      function render() {
+        var one = current();
+        $('enabled').checked = one.enabled === true;
+        $('noPoints').classList.toggle('hidden', !(one.enabled === true && one.points.length === 0));
+        renderDays();
+        renderPoints();
+        $('save').disabled = !state.dirty || anyDuplicate();
+      }
+
+      $('unit').onchange = function () {
+        state.serial = $('unit').value;
+        render();
+      };
+      $('enabled').onchange = function () {
+        current().enabled = $('enabled').checked;
+        changed();
+      };
+      $('add').onclick = function () {
+        var list = dayPoints(state.day);
+        var t = '06:00';
+        if (list.length > 0) {
+          var last = minutes(list[list.length - 1].t);
+          var next = Math.min(last + 60, 23 * 60 + 59);
+          t = (next < 600 ? '0' : '') + Math.floor(next / 60) + ':' + (next % 60 < 10 ? '0' : '') + (next % 60);
+        }
+        current().points.push({ d: state.day, t: t, mode: 'smart' });
+        changed();
+      };
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+        b.onclick = function () {
+          var targets = b.getAttribute('data-copy').split(',').map(Number).filter(function (d) { return d !== state.day; });
+          var source = dayPoints(state.day);
+          var one = current();
+          one.points = one.points.filter(function (p) { return targets.indexOf(p.d) < 0; });
+          targets.forEach(function (d) {
+            source.forEach(function (p) {
+              var copy = { d: d, t: p.t, mode: p.mode };
+              if (p.fan) copy.fan = p.fan;
+              if (p.hum) copy.hum = p.hum;
+              one.points.push(copy);
+            });
+          });
+          changed();
+        };
+      });
+      $('save').onclick = function () {
+        if (anyDuplicate()) return;
+        Object.keys(state.all).forEach(function (serial) {
+          var one = state.all[serial];
+          if (!one || !Array.isArray(one.points)) return;
+          one.points = one.points.map(function (p) {
+            var out = { d: p.d, t: p.t, mode: p.mode };
+            if (FAN_MODES.indexOf(p.mode) >= 0) out.fan = p.fan || 'medium';
+            if (p.hum) out.hum = p.hum;
+            return out;
+          }).sort(function (a, b) { return a.d * 1440 + minutes(a.t) - (b.d * 1440 + minutes(b.t)); });
+        });
+        $('save').disabled = true;
+        Homey.set('schedules', state.all, function (err) {
+          if (err) {
+            $('save').disabled = false;
+            setStatus(T('settings.saveError') + ' ' + (err.message || err));
+            return;
+          }
+          state.dirty = false;
+          setStatus(T('settings.saved'));
+          render();
+        });
+      };
+
+      function load(done) {
+        Homey.get('units', function (err, units) {
+          state.units = Array.isArray(units) ? units : [];
+          Homey.get('schedules', function (err2, all) {
+            state.all = all && typeof all === 'object' ? JSON.parse(JSON.stringify(all)) : {};
+            done();
+          });
+        });
+      }
+
+      function show() {
+        var has = state.units.length > 0;
+        $('noUnits').classList.toggle('hidden', has);
+        $('editor').classList.toggle('hidden', !has);
+        if (!has) return;
+        var select = $('unit');
+        select.innerHTML = '';
+        if (!state.units.some(function (u) { return u.serial === state.serial; })) state.serial = state.units[0].serial;
+        state.units.forEach(function (u) { option(select, u.serial, u.name, u.serial === state.serial); });
+        render();
+      }
+
+      // A flow card switched the schedule on or off: show it, unless there are changes not saved yet.
+      Homey.on('settings.set', function (key) {
+        if ((key === 'schedules' || key === 'units') && !state.dirty) load(show);
+      });
+
+      load(function () {
+        show();
+        Homey.ready();
+      });
+    }
+  </script>
+</body>
+</html>

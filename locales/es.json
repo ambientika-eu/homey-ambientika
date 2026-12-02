@@ -9,7 +9,8 @@
     "login": "Correo o contraseña no aceptados. Use los datos de la app Ambientika.",
     "connect": "La nube de Ambientika no está disponible: __message__",
     "otherAccount": "Esta unidad pertenece a otra cuenta de Ambientika. Inicie sesión con los datos con los que se añadió.",
-    "slaveFilter": "Esta unidad es un Slave: su contador de filtro no se puede reiniciar a distancia. Reinicie el filtro en el Master de la zona; el contador de un Slave solo se borra restableciendo la unidad a los ajustes de fábrica."
+    "slaveFilter": "Esta unidad es un Slave: su contador de filtro no se puede reiniciar a distancia. Reinicie el filtro en el Master de la zona; el contador de un Slave solo se borra restableciendo la unidad a los ajustes de fábrica.",
+    "scheduleEmpty": "El programa semanal aún no tiene horas de conmutación. Ajústelas en la configuración de la app Ambientika en Homey."
   },
   "mode": {
     "smart": "Smart",
@@ -57,5 +58,33 @@
     "slave_equal_master": "Slave, mismo sentido que el Master",
     "slave_opposite_master": "Slave, sentido opuesto al Master",
     "not_configured": "Sin configurar"
+  },
+  "settings": {
+    "fan": "Velocidad del ventilador",
+    "humidity": "Nivel de humedad",
+    "title": "Programa semanal",
+    "intro": "El programa semanal de la app Ambientika no se puede activar desde Homey. Ajuste aquí sus horas de conmutación: Homey las ejecuta por sí mismo.",
+    "how": "Mientras el programa está activo, al encender en Homey se inicia el modo de la hora actual y cada hora de conmutación cambia a su modo. Un modo cambiado a mano se mantiene hasta la siguiente hora. Una unidad apagada sigue apagada.",
+    "unit": "Unidad (Master de la zona)",
+    "enabled": "Programa semanal activo",
+    "days": "lun,mar,mié,jue,vie,sáb,dom",
+    "emptyDay": "Ninguna hora en este día: sigue valiendo la última hora anterior.",
+    "time": "Hora",
+    "mode": "Modo",
+    "unchanged": "sin cambios",
+    "fanAuto": "la elige la unidad",
+    "add": "Añadir hora",
+    "remove": "Quitar",
+    "copy": "Copiar este día a",
+    "copyWeekdays": "lun–vie",
+    "copyWeekend": "sáb–dom",
+    "copyAll": "todos los días",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "unsaved": "Aún no guardado",
+    "saveError": "No se pudo guardar:",
+    "duplicate": "Dos horas iguales en este día. Cambie una de ellas.",
+    "noPoints": "Añada al menos una hora. Sin horas, al encender la unidad vuelve a su último modo.",
+    "noUnits": "Todavía no hay ninguna unidad Master en Homey. Añada primero sus unidades Ambientika; el programa se ajusta en el Master de cada zona."
   }
 }
