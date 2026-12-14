@@ -36,6 +36,16 @@ The app follows the same rules as the [Ambientika MQTT Bridge](https://github.co
 
 Languages: English, German, Dutch, Italian, French, Spanish, Danish, Swedish, Polish.
 
+## Floor plan with live airflow
+
+[![Ambientika web app: the air moving through your own floor plan](https://app.ambientika.it/static/mk/webapp-hero-en-v195.jpg)](https://app.ambientika.it/demo?lang=en)
+
+The free [Ambientika web app](https://app.ambientika.it) shows the units on your own floor plan, with the air moving between them in the rhythm of heat recovery, and the NeuraCell-X cockpit for radon and dew point. It signs in with the same Ambientika account. Next to the Homey app it adds what Homey has no place for: the floor plan with the airflow, history, and access for family, tenants and guests.
+
+On a Homey dashboard the view can stand as a tile: in the web app open **Settings → As a tile in your smart home**, create the link and enter it as the address of Homey's own web widget, for example `https://app.ambientika.it/e/YOUR-LINK?show=plan` (`?show=nc` shows NeuraCell-X only, `&lang=de` sets the language). The link shows the view without sign-in and is view only: nothing can be operated through it. Whoever knows the link sees the view, so use it on your own dashboard only; you can make a new link or switch it off at any time.
+
+No units yet? Try the [demo](https://app.ambientika.it/demo?lang=en), or watch the air move through your own floor plan in the [ventilation planner](https://app.ambientika.it/planer?lang=en) – both without sign-up.
+
 ## Requirements
 
 - Homey Pro (2023 or later) or Homey Pro mini, Homey 12.2 or later
