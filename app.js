@@ -2,6 +2,7 @@
 
 const Homey = require('homey');
 const { Account } = require('./lib/account');
+const { isBrokerAddress } = require('./lib/mqtt');
 const { cleanSchedule, localTime, SCHEDULE_TIMING } = require('./lib/schedule');
 
 /**
@@ -143,6 +144,8 @@ class AmbientikaApp extends Homey.App {
       username: login.username,
       password: login.password,
       host: this.cloudHost(),
+      // "mqtt://..." in place of the e-mail address: the units of an MQTT broker, without the cloud
+      mqtt: isBrokerAddress(login.username) ? { broker: login.username, password: login.password } : null,
       log: (...args) => this.log(`[${login.username}]`, ...args),
       error: (...args) => this.error(`[${login.username}]`, ...args),
     });

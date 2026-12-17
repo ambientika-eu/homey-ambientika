@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { startFakeCloud } = require('./fake-cloud');
 const { createHomey, APP } = require('./fake-homey');
+const { FakeBroker } = require('./fake-broker');
 
 const AmbientikaApp = require('../app');
 const VentilationDriver = require('../drivers/ventilation/driver');
@@ -99,6 +100,54 @@ test('pairing: wrong password gives the message of the app, the list holds every
   assert.ok(!slave.capabilities.includes('onoff') && !slave.capabilities.includes('button.reset_filter'));
   assert.equal(slave.capabilitiesOptions.ambientika_operating_mode.setable, false);
   assert.ok(w.homey.settings.get('logins')[fake.USER.toLowerCase()], 'login stored once devices are listed');
+});
+
+test('without the cloud: "mqtt://..." in place of the e-mail address - units of an MQTT broker, values, a command', async () => {
+  const broker = new FakeBroker({ username: 'haus', password: 'geheim' });
+  await broker.listen();
+  const unit = (more = {}) => ({ operating_mode: 'Smart', fan_speed: 'Medium', humidity_level: 'Normal', light_sensor_level: 'Low', temperature: 21, humidity: 55,
+    air_quality: 'Good', humidity_alarm: false, filters_status: 'Good', night_alarm: false, device_role: 'Master', last_operating_mode: 'Night', zone_index: 0, ...more });
+  broker.publish('ambientika/bridge/availability', 'online');
+  broker.publish(`homeassistant/button/${MASTER}_reset_filter/config`, { device: { identifiers: [MASTER], name: 'Flur' } });
+  broker.publish(`ambientika/${MASTER}/state`, unit());
+  broker.publish(`ambientika/${MASTER}/availability`, 'online');
+  broker.publish(`ambientika/${SLAVE}/state`, unit({ device_role: 'SlaveEqualMaster', temperature: 19 }));
+  broker.publish(`ambientika/${SLAVE}/availability`, 'online');
+  const address = `mqtt://haus@127.0.0.1:${broker.port}`;
+  const w = await world('de');
+  try {
+    const s = w.session();
+    await w.driver.onPair(s);
+    await assert.rejects(s.handlers.login({ username: address, password: 'falsch' }), /Der MQTT-Broker kann nicht verwendet werden: .*user name and password/);
+    await assert.rejects(s.handlers.login({ username: 'mqtt://127.0.0.1:1', password: '' }), /Der MQTT-Broker kann nicht verwendet werden: no connection/);
+    assert.equal(w.homey.settings.get('logins'), null);
+
+    const list = await w.pair(address, 'geheim');
+    assert.deepEqual(list.map((p) => p.name).sort(), [`Ambientika ${SLAVE}`, 'Flur']);
+    const pairing = list.find((p) => p.data.id === MASTER);
+    assert.equal(pairing.settings.account, address);
+    assert.equal(pairing.settings.zone, '1');
+    const d = await w.add(pairing);
+    await shows(d, 'measure_temperature', 21);
+    await shows(d, 'ambientika_operating_mode', 'smart');
+    assert.equal(d.available, true);
+
+    await d.userSets('ambientika_operating_mode', 'night');
+    await until(() => broker.received.some((m) => m.topic === `ambientika/${MASTER}/set/operating_mode` && m.payload === 'Night'), 3000, 'the command on the broker');
+    broker.publish(`ambientika/${MASTER}/state`, unit({ operating_mode: 'Night', temperature: 22.5 }));
+    await shows(d, 'measure_temperature', 22.5);
+    await shows(d, 'ambientika_operating_mode', 'night');
+
+    // the bridge reports the unit offline: the device says so, without a word about the cloud
+    broker.publish(`ambientika/${MASTER}/availability`, 'offline');
+    await until(() => d.available === false, 6000, 'unavailable');
+    assert.equal(d.unavailableMessage, w.homey.__('errors.unitMqtt'));
+    broker.publish(`ambientika/${MASTER}/availability`, 'online');
+    await until(() => d.available === true, 6000, 'available again');
+    assert.deepEqual(fake.log.filter((e) => e.kind !== 'reset'), [], 'nothing went to the cloud');
+  } finally {
+    await broker.close();
+  }
 });
 
 test('devices show the status, several devices share one sign-in', async () => {

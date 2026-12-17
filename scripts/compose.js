@@ -278,7 +278,7 @@ write('drivers/ventilation/driver.flow.compose.json', {
 
 // ------------------------------------------------------------------ locales (runtime texts)
 const RUNTIME = {
-  errors: { slave: 'errSlave', offline: 'errOffline', rejected: 'errRejected', unit: 'errUnit', removed: 'errRemoved', command: 'errCommand', login: 'errLogin', connect: 'errConnect', otherAccount: 'errOtherAccount', slaveFilter: 'slaveFilter', scheduleEmpty: 'errScheduleEmpty' },
+  errors: { slave: 'errSlave', offline: 'errOffline', rejected: 'errRejected', unit: 'errUnit', removed: 'errRemoved', command: 'errCommand', login: 'errLogin', connect: 'errConnect', otherAccount: 'errOtherAccount', slaveFilter: 'slaveFilter', scheduleEmpty: 'errScheduleEmpty', mqtt: 'errMqtt', offlineMqtt: 'errOfflineMqtt', unitMqtt: 'errUnitMqtt', rejectedMqtt: 'errRejectedMqtt' },
   // texts of the page of the weekly schedule (settings/index.html)
   settings: {
     title: 'stTitle', intro: 'stIntro', how: 'stHow', unit: 'stUnit', enabled: 'stEnabled', days: 'stDays', emptyDay: 'stEmptyDay',

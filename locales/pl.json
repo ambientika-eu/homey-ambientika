@@ -10,7 +10,11 @@
     "connect": "Chmura Ambientika jest niedostępna: __message__",
     "otherAccount": "To urządzenie należy do innego konta Ambientika. Zaloguj się danymi, z którymi zostało dodane.",
     "slaveFilter": "To urządzenie jest Slave: jego licznika filtra nie można wyzerować zdalnie. Wyzeruj filtr na Masterze strefy; licznik Slave kasuje się tylko po przywróceniu ustawień fabrycznych urządzenia.",
-    "scheduleEmpty": "Harmonogram tygodniowy nie ma jeszcze godzin przełączeń. Ustaw je w ustawieniach aplikacji Ambientika w Homey."
+    "scheduleEmpty": "Harmonogram tygodniowy nie ma jeszcze godzin przełączeń. Ustaw je w ustawieniach aplikacji Ambientika w Homey.",
+    "mqtt": "Nie można użyć brokera MQTT: __message__",
+    "offlineMqtt": "W tej chwili brak połączenia z brokerem MQTT albo mostek za nim nie działa.",
+    "unitMqtt": "Mostek zgłasza, że to urządzenie jest nieosiągalne. Czy jest włączone i połączone z Wi-Fi?",
+    "rejectedMqtt": "Broker MQTT nie przyjmuje nazwy użytkownika i hasła. Napraw urządzenie, podając adres i hasło brokera."
   },
   "mode": {
     "smart": "Smart",

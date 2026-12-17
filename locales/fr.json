@@ -10,7 +10,11 @@
     "connect": "Le cloud Ambientika n'est pas joignable : __message__",
     "otherAccount": "Cette unité appartient à un autre compte Ambientika. Connectez-vous avec les identifiants utilisés pour l'ajouter.",
     "slaveFilter": "Cette unité est un Slave : son compteur de filtre ne peut pas être réinitialisé à distance. Réinitialisez le filtre sur le Master de la zone ; le compteur d'un Slave n'est effacé que par une réinitialisation d'usine de l'unité.",
-    "scheduleEmpty": "Le programme hebdomadaire n'a pas encore d'horaires de commutation. Réglez-les dans les paramètres de l'app Ambientika dans Homey."
+    "scheduleEmpty": "Le programme hebdomadaire n'a pas encore d'horaires de commutation. Réglez-les dans les paramètres de l'app Ambientika dans Homey.",
+    "mqtt": "Le broker MQTT ne peut pas être utilisé : __message__",
+    "offlineMqtt": "Pas de connexion au broker MQTT pour le moment, ou le bridge qui l'alimente ne fonctionne pas.",
+    "unitMqtt": "Le bridge signale cette unité comme injoignable. Est-elle allumée et connectée au Wi-Fi ?",
+    "rejectedMqtt": "Le broker MQTT n'accepte pas le nom d'utilisateur et le mot de passe. Réparez l'appareil avec l'adresse et le mot de passe du broker."
   },
   "mode": {
     "smart": "Smart",

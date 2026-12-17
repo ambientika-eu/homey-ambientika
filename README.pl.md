@@ -25,9 +25,9 @@ Aplikacja Homey dla zdecentralizowanych urządzeń wentylacyjnych z odzyskiem ci
 
 ## Z chmurą lub bez
 
-Urządzenia są odczytywane i sterowane przez chmurę Ambientika, z tym samym kontem co aplikacja Ambientika. Potrzebują swojego połączenia Wi-Fi, a połączenie z internetem jest wymagane. Praca bez chmury nie jest tu możliwa.
+Urządzenia są odczytywane i sterowane przez chmurę Ambientika, z tym samym kontem co aplikacja Ambientika. Potrzebują swojego połączenia Wi-Fi, a połączenie z internetem jest wymagane. Od wersji 1.3.0 aplikacja działa także bez chmury: podczas dodawania urządzeń wpisz zamiast adresu e-mail adres swojego brokera MQTT, na przykład `mqtt://192.168.1.10` (jeśli broker wymaga logowania: `mqtt://user@192.168.1.10` i jego hasło). Aplikacja odczytuje urządzenia i steruje nimi przez ten broker.
 
-Dla zaawansowanych użytkowników, którzy chcą być niezależni od naszych serwerów, jest [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): w trybie lokalnym urządzenia komunikują się bezpośrednio z Twoim serwerem domowym, całkowicie bez chmury. Bez chmury działa z Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBroker, Node-RED i Loxone.
+Dla zaawansowanych użytkowników, którzy chcą być niezależni od naszych serwerów, jest [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): w trybie lokalnym urządzenia komunikują się bezpośrednio z Twoim serwerem domowym, całkowicie bez chmury. W tym celu ustaw w Local App `HA_DISCOVERY_PROFILE=addon`. Bez chmury działa z Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB i KNX.
 
 ## Więcej
 

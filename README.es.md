@@ -25,9 +25,9 @@ App de Homey para los equipos de ventilación descentralizada con recuperación 
 
 ## Con o sin nube
 
-Los equipos se leen y se controlan a través de la nube de Ambientika, con la misma cuenta que la app Ambientika. Necesitan su conexión Wi-Fi y hace falta una conexión a Internet. No existe un funcionamiento sin la nube.
+Los equipos se leen y se controlan a través de la nube de Ambientika, con la misma cuenta que la app Ambientika. Necesitan su conexión Wi-Fi y hace falta una conexión a Internet. Desde la versión 1.3.0 la app también funciona sin la nube: al añadir los equipos, introduzca en lugar de la dirección de correo la dirección de su broker MQTT, por ejemplo `mqtt://192.168.1.10` (si el broker pide inicio de sesión: `mqtt://user@192.168.1.10` y su contraseña). La app lee y controla los equipos a través de ese broker.
 
-Para los usuarios avanzados que quieren ser independientes de nuestros servidores existe la [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): en su modo local los equipos se comunican directamente con su servidor doméstico, completamente sin la nube. Sin la nube funciona con Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBroker, Node-RED y Loxone.
+Para los usuarios avanzados que quieren ser independientes de nuestros servidores existe la [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): en su modo local los equipos se comunican directamente con su servidor doméstico, completamente sin la nube. Para ello, configure `HA_DISCOVERY_PROFILE=addon` en la Local App. Sin la nube funciona con Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB y KNX.
 
 ## Más
 

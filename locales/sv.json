@@ -10,7 +10,11 @@
     "connect": "Ambientika-molnet kan inte nås: __message__",
     "otherAccount": "Detta aggregat hör till ett annat Ambientika-konto. Logga in med inloggningen som aggregatet lades till med.",
     "slaveFilter": "Detta aggregat är en Slave: dess filterräknare kan inte nollställas på distans. Nollställ filtret på zonens Master; en Slaves räknare raderas bara genom att aggregatet återställs till fabriksinställningar.",
-    "scheduleEmpty": "Veckoschemat har ännu inga kopplingstider. Ställ in dem i inställningarna för Ambientika-appen i Homey."
+    "scheduleEmpty": "Veckoschemat har ännu inga kopplingstider. Ställ in dem i inställningarna för Ambientika-appen i Homey.",
+    "mqtt": "MQTT-brokern kan inte användas: __message__",
+    "offlineMqtt": "Ingen anslutning till MQTT-brokern just nu, eller så är bryggan bakom den inte igång.",
+    "unitMqtt": "Bryggan rapporterar att detta aggregat inte kan nås. Är det påslaget och anslutet till wifi?",
+    "rejectedMqtt": "MQTT-brokern godtar inte användarnamn och lösenord. Reparera enheten med brokerns adress och lösenord."
   },
   "mode": {
     "smart": "Smart",

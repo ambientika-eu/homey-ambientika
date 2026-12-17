@@ -38,4 +38,6 @@ async function until(fn, ms = 4000, what = 'condition') {
   }
 }
 
+require('../lib/mqtt').MQTT_TIMING.settleMs = 120;
+
 module.exports = { TIMING, sleep, until };

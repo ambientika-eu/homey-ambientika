@@ -10,7 +10,11 @@
     "connect": "De Ambientika-cloud is niet bereikbaar: __message__",
     "otherAccount": "Deze unit hoort bij een ander Ambientika-account. Meld u aan met de gegevens waarmee de unit is toegevoegd.",
     "slaveFilter": "Deze unit is een Slave: de filterteller kan niet op afstand worden gereset. Reset het filter bij de Master van de zone; de teller van een Slave wordt alleen gewist door de unit terug te zetten naar de fabrieksinstellingen.",
-    "scheduleEmpty": "Het weekschema heeft nog geen schakeltijden. Stel ze in bij de instellingen van de Ambientika-app in Homey."
+    "scheduleEmpty": "Het weekschema heeft nog geen schakeltijden. Stel ze in bij de instellingen van de Ambientika-app in Homey.",
+    "mqtt": "De MQTT-broker kan niet worden gebruikt: __message__",
+    "offlineMqtt": "Op dit moment geen verbinding met de MQTT-broker, of de bridge erachter draait niet.",
+    "unitMqtt": "De bridge meldt deze unit als niet bereikbaar. Is hij ingeschakeld en met de wifi verbonden?",
+    "rejectedMqtt": "De MQTT-broker accepteert gebruikersnaam en wachtwoord niet. Repareer het apparaat met het adres en wachtwoord van de broker."
   },
   "mode": {
     "smart": "Smart",

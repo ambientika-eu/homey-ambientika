@@ -25,9 +25,9 @@ Aplikacija Homey za decentralne prezračevalne naprave z rekuperacijo toplote **
 
 ## Z oblakom ali brez njega
 
-Naprave se berejo in upravljajo prek oblaka Ambientika, z istim računom kot aplikacija Ambientika. Potrebujejo svojo povezavo Wi-Fi, potrebna je tudi internetna povezava. Delovanje brez oblaka tukaj ni mogoče.
+Naprave se berejo in upravljajo prek oblaka Ambientika, z istim računom kot aplikacija Ambientika. Potrebujejo svojo povezavo Wi-Fi, potrebna je tudi internetna povezava. Od različice 1.3.0 aplikacija deluje tudi brez oblaka: pri dodajanju naprav namesto e-poštnega naslova vnesite naslov svojega posrednika MQTT, na primer `mqtt://192.168.1.10` (če posrednik zahteva prijavo: `mqtt://user@192.168.1.10` in njegovo geslo). Aplikacija nato naprave bere in upravlja prek tega posrednika.
 
-Za napredne uporabnike, ki želijo biti neodvisni od naših strežnikov, je na voljo [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): v lokalnem načinu naprave komunicirajo neposredno z vašim domačim strežnikom, povsem brez oblaka. Brez oblaka deluje s Home Assistantom, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBrokerjem, Node-RED in Loxone.
+Za napredne uporabnike, ki želijo biti neodvisni od naših strežnikov, je na voljo [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): v lokalnem načinu naprave komunicirajo neposredno z vašim domačim strežnikom, povsem brez oblaka. V ta namen v Local App nastavite `HA_DISCOVERY_PROFILE=addon`. Brez oblaka deluje s Home Assistantom, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBrokerjem, Node-RED, Loxone, openHAB in KNX.
 
 ## Več
 

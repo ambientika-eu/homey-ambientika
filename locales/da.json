@@ -10,7 +10,11 @@
     "connect": "Ambientika-skyen kan ikke nås: __message__",
     "otherAccount": "Denne enhed hører til en anden Ambientika-konto. Log ind med det login, enheden blev tilføjet med.",
     "slaveFilter": "Denne enhed er en Slave: dens filtertæller kan ikke nulstilles på afstand. Nulstil filteret på zonens Master; en Slaves tæller slettes kun ved at nulstille enheden til fabriksindstillinger.",
-    "scheduleEmpty": "Ugeplanen har endnu ingen skiftetidspunkter. Indstil dem i indstillingerne for Ambientika-appen i Homey."
+    "scheduleEmpty": "Ugeplanen har endnu ingen skiftetidspunkter. Indstil dem i indstillingerne for Ambientika-appen i Homey.",
+    "mqtt": "MQTT-brokeren kan ikke bruges: __message__",
+    "offlineMqtt": "Ingen forbindelse til MQTT-brokeren i øjeblikket, eller broen bag den kører ikke.",
+    "unitMqtt": "Broen melder, at denne enhed ikke kan nås. Er den tændt og forbundet til wi-fi?",
+    "rejectedMqtt": "MQTT-brokeren accepterer ikke brugernavn og adgangskode. Reparér enheden med brokerens adresse og adgangskode."
   },
   "mode": {
     "smart": "Smart",

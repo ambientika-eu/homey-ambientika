@@ -25,9 +25,9 @@ App Homey para as unidades de ventilação descentralizada com recuperação de 
 
 ## Com ou sem cloud
 
-As unidades são lidas e controladas através da cloud Ambientika, com a mesma conta da app Ambientika. Precisam da sua ligação Wi-Fi e é necessária uma ligação à Internet. Não existe um funcionamento sem cloud.
+As unidades são lidas e controladas através da cloud Ambientika, com a mesma conta da app Ambientika. Precisam da sua ligação Wi-Fi e é necessária uma ligação à Internet. A partir da versão 1.3.0 a app também funciona sem cloud: ao adicionar as unidades, introduza em vez do endereço de e-mail o endereço do seu broker MQTT, por exemplo `mqtt://192.168.1.10` (se o broker pedir início de sessão: `mqtt://user@192.168.1.10` e a respetiva palavra-passe). A app lê e controla as unidades através desse broker.
 
-Para os utilizadores avançados que querem ser independentes dos nossos servidores existe a [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): no seu modo local as unidades comunicam diretamente com o seu servidor doméstico, totalmente sem cloud. Sem cloud funciona com Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBroker, Node-RED e Loxone.
+Para os utilizadores avançados que querem ser independentes dos nossos servidores existe a [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): no seu modo local as unidades comunicam diretamente com o seu servidor doméstico, totalmente sem cloud. Para isso, defina `HA_DISCOVERY_PROFILE=addon` na Local App. Sem cloud funciona com Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB e KNX.
 
 ## Mais
 

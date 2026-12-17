@@ -2,6 +2,7 @@
 
 const Homey = require('homey');
 const { AmbientikaCloud, CloudError } = require('../../lib/cloud');
+const { AmbientikaMqtt, isBrokerAddress } = require('../../lib/mqtt');
 const { isSlave } = require('../../lib/account');
 const { AIR_QUALITY_ORDER } = require('../../lib/values');
 const CAPS = require('../../lib/capabilities.json');
@@ -48,11 +49,17 @@ class VentilationDriver extends Homey.Driver {
 
   /** Signs in with a temporary client and reads the units. */
   async tryLogin(username, password) {
-    const cloud = new AmbientikaCloud({ username: String(username || '').trim(), password: String(password || ''), host: this.homey.app.cloudHost() });
+    // "mqtt://192.168.1.10" in place of the e-mail address: the units of an MQTT broker
+    // (Ambientika Local App or MQTT Bridge), without the Ambientika cloud.
+    const local = isBrokerAddress(username);
+    const cloud = local
+      ? new AmbientikaMqtt({ broker: String(username).trim(), password: String(password || '') })
+      : new AmbientikaCloud({ username: String(username || '').trim(), password: String(password || ''), host: this.homey.app.cloudHost() });
     try {
       await cloud.signIn();
       return await cloud.units();
     } catch (e) {
+      if (local) throw new Error(this.homey.__('errors.mqtt', { message: e instanceof Error ? e.message : String(e) }));
       throw this.loginError(e);
     } finally {
       cloud.close();

@@ -69,8 +69,14 @@ class VentilationDevice extends Homey.Device {
       this.setUnavailable(this.homey.__('errors.rejected')).catch(this.error);
       return;
     }
-    if (this.account.rejected) this.setUnavailable(this.homey.__('errors.rejected')).catch(this.error);
+    if (this.account.rejected) this.setUnavailable(this.text('errors.rejected')).catch(this.error);
     this.account.register(this.serial, this);
+  }
+
+  /** A text of the app; for the units of an MQTT broker the wording without the cloud, where there is one. */
+  text(key) {
+    const local = this.account && this.account.mqtt && ['errors.rejected', 'errors.unit', 'errors.offline'].includes(key);
+    return this.homey.__(local ? `${key}Mqtt` : key);
   }
 
   /** After a repair: joins the Account again (new password or other login). */
@@ -136,7 +142,7 @@ class VentilationDevice extends Homey.Device {
       return;
     }
     const key = why === 'rejected' ? 'errors.rejected' : why === 'unit' ? 'errors.unit' : 'errors.offline';
-    await this.setUnavailable(this.homey.__(key)).catch(this.error);
+    await this.setUnavailable(this.text(key)).catch(this.error);
   }
 
   async onUnit(unit) {
@@ -318,8 +324,8 @@ class VentilationDevice extends Homey.Device {
 
   userError(e) {
     this.error('Command failed:', e && e.message);
-    if (e instanceof CloudError && e.kind === 'auth') return new Error(this.homey.__('errors.rejected'));
-    if (e instanceof CloudError && (e.kind === 'network' || e.kind === 'timeout' || (e.status !== null && e.status >= 500))) return new Error(this.homey.__('errors.offline'));
+    if (e instanceof CloudError && e.kind === 'auth') return new Error(this.text('errors.rejected'));
+    if (e instanceof CloudError && (e.kind === 'network' || e.kind === 'timeout' || (e.status !== null && e.status >= 500))) return new Error(this.text('errors.offline'));
     return new Error(this.homey.__('errors.command', { message: e instanceof Error ? e.message : String(e) }));
   }
 }

@@ -25,9 +25,9 @@ Homey-app för **Ambientikas** decentrala ventilationsaggregat med värmeåtervi
 
 ## Med eller utan moln
 
-Aggregaten läses och styrs via Ambientikas moln, med samma konto som Ambientika-appen. De behöver sin Wi-Fi-anslutning, och en internetanslutning krävs. Det finns ingen drift utan moln här.
+Aggregaten läses och styrs via Ambientikas moln, med samma konto som Ambientika-appen. De behöver sin Wi-Fi-anslutning, och en internetanslutning krävs. Från version 1.3.0 fungerar appen även utan moln: när du lägger till aggregaten anger du adressen till din MQTT-broker i stället för e-postadressen, till exempel `mqtt://192.168.1.10` (om brokern kräver inloggning: `mqtt://user@192.168.1.10` och dess lösenord). Appen läser och styr då aggregaten via den brokern.
 
-För avancerade användare som vill vara oberoende av våra servrar finns [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): i lokalt läge kommunicerar aggregaten direkt med din hemserver, helt utan moln. Utan moln fungerar den med Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBroker, Node-RED och Loxone.
+För avancerade användare som vill vara oberoende av våra servrar finns [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): i lokalt läge kommunicerar aggregaten direkt med din hemserver, helt utan moln. Ställ in `HA_DISCOVERY_PROFILE=addon` i Local App för detta. Utan moln fungerar den med Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB och KNX.
 
 ## Mer
 
