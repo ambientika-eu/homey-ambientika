@@ -27,7 +27,7 @@ Homey-app til **Ambientikas** decentrale ventilationsenheder med varmegenvinding
 
 Enhederne læses og styres via Ambientika-clouden, med samme konto som Ambientika-appen. De skal have deres Wi-Fi-forbindelse, og der kræves en internetforbindelse. Fra version 1.3.0 virker appen også uden cloud: når du tilføjer enhederne, angiver du adressen på din MQTT-broker i stedet for e-mailadressen, for eksempel `mqtt://192.168.1.10` (hvis brokeren kræver login: `mqtt://user@192.168.1.10` og dens adgangskode). Appen læser og styrer så enhederne via den broker.
 
-Til avancerede brugere, der vil være uafhængige af vores servere, findes [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): i lokal tilstand kommunikerer enhederne direkte med din hjemmeserver, helt uden cloud. Indstil `HA_DISCOVERY_PROFILE=addon` i Local App til dette. Uden cloud virker den med Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB og KNX.
+Til avancerede brugere, der vil være uafhængige af vores servere, findes [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): i lokal tilstand kommunikerer enhederne direkte med din hjemmeserver, helt uden cloud. Indstil `HA_DISCOVERY_PROFILE=addon` i Local App til dette. Uden cloud virker den med Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Matter (Google Home, Amazon Alexa, SmartThings), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB og KNX.
 
 ## Mere
 

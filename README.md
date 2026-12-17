@@ -52,7 +52,7 @@ No units yet? Try the [demo](https://app.ambientika.it/demo?lang=en), or watch t
 
 The app uses the Ambientika cloud, like the Ambientika app on your phone: the units need their Wi-Fi connection and Homey needs internet access. Since version 1.3.0 the app also works without the cloud: when you add the units, enter the address of your MQTT broker in place of the e-mail address, for example `mqtt://192.168.1.10` (if the broker asks for a login: `mqtt://user@192.168.1.10` and its password). The app then reads and controls the units through that broker.
 
-For power users who want to be independent of our servers there is the [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): in its local mode the units talk directly to your home server, entirely without the cloud. Set `HA_DISCOVERY_PROFILE=addon` in the Local App for this. Without the cloud it works with Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB and KNX.
+For power users who want to be independent of our servers there is the [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): in its local mode the units talk directly to your home server, entirely without the cloud. Set `HA_DISCOVERY_PROFILE=addon` in the Local App for this. Without the cloud it works with Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Matter (Google Home, Amazon Alexa, SmartThings), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB and KNX.
 
 ## Requirements
 

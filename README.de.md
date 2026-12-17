@@ -27,7 +27,7 @@ Homey-App für die dezentralen Lüftungsgeräte mit Wärmerückgewinnung von **A
 
 Die Geräte werden über die Ambientika Cloud gelesen und gesteuert, mit demselben Konto wie in der Ambientika App. Sie brauchen ihre WLAN-Verbindung, und eine Internetverbindung ist nötig. Seit Version 1.3.0 funktioniert die App auch ohne Cloud: Geben Sie beim Hinzufügen der Geräte statt der E-Mail-Adresse die Adresse Ihres MQTT-Brokers ein, zum Beispiel `mqtt://192.168.1.10` (verlangt der Broker eine Anmeldung: `mqtt://user@192.168.1.10` und dessen Passwort). Die App liest und steuert die Geräte dann über diesen Broker.
 
-Für Power-User, die unabhängig von unseren Servern sein wollen, gibt es die [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): In ihrem lokalen Modus sprechen die Geräte direkt mit Ihrem Heimserver, komplett ohne Cloud. Stellen Sie dafür in der Local App `HA_DISCOVERY_PROFILE=addon` ein. Ohne Cloud funktioniert sie mit Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB und KNX.
+Für Power-User, die unabhängig von unseren Servern sein wollen, gibt es die [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): In ihrem lokalen Modus sprechen die Geräte direkt mit Ihrem Heimserver, komplett ohne Cloud. Stellen Sie dafür in der Local App `HA_DISCOVERY_PROFILE=addon` ein. Ohne Cloud funktioniert sie mit Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Matter (Google Home, Amazon Alexa, SmartThings), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB und KNX.
 
 ## Mehr
 

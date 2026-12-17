@@ -27,7 +27,7 @@ Aplikace Homey pro decentrální větrací jednotky s rekuperací tepla **Ambien
 
 Jednotky se čtou a ovládají přes cloud Ambientika, se stejným účtem jako aplikace Ambientika. Potřebují své připojení k Wi-Fi a je nutné připojení k internetu. Od verze 1.3.0 funguje aplikace i bez cloudu: při přidávání jednotek zadejte místo e-mailové adresy adresu svého MQTT brokeru, například `mqtt://192.168.1.10` (vyžaduje-li broker přihlášení: `mqtt://user@192.168.1.10` a jeho heslo). Aplikace pak jednotky čte a ovládá přes tento broker.
 
-Pro pokročilé uživatele, kteří chtějí být nezávislí na našich serverech, je tu [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): v lokálním režimu komunikují jednotky přímo s vaším domácím serverem, zcela bez cloudu. V Local App k tomu nastavte `HA_DISCOVERY_PROFILE=addon`. Bez cloudu funguje s Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB a KNX.
+Pro pokročilé uživatele, kteří chtějí být nezávislí na našich serverech, je tu [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): v lokálním režimu komunikují jednotky přímo s vaším domácím serverem, zcela bez cloudu. V Local App k tomu nastavte `HA_DISCOVERY_PROFILE=addon`. Bez cloudu funguje s Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), Matter (Google Home, Amazon Alexa, SmartThings), Homey, Homematic IP, ioBroker, Node-RED, Loxone, openHAB a KNX.
 
 ## Další
 
