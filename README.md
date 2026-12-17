@@ -1,3 +1,5 @@
+🌐 **EN** · [DE](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.de.md) · [IT](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.it.md) · [FR](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.fr.md) · [ES](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.es.md) · [NL](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.nl.md) · [PL](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.pl.md) · [PT](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.pt.md) · [SV](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.sv.md) · [DA](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.da.md) · [CS](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.cs.md) · [SL](https://github.com/ambientika-eu/homey-ambientika/blob/main/README.sl.md)
+
 # Ambientika for Homey
 
 Homey app for **Ambientika** decentralised ventilation units with heat recovery (SMART, OFFICE) by Südwind.
@@ -45,6 +47,12 @@ The free [Ambientika web app](https://app.ambientika.it) shows the units on your
 On a Homey dashboard the view can stand as a tile: in the web app open **Settings → As a tile in your smart home**, create the link and enter it as the address of Homey's own web widget, for example `https://app.ambientika.it/e/YOUR-LINK?show=plan` (`?show=nc` shows NeuraCell-X only, `&lang=de` sets the language). The link shows the view without sign-in and is view only: nothing can be operated through it. Whoever knows the link sees the view, so use it on your own dashboard only; you can make a new link or switch it off at any time.
 
 No units yet? Try the [demo](https://app.ambientika.it/demo?lang=en), or watch the air move through your own floor plan in the [ventilation planner](https://app.ambientika.it/planer?lang=en) – both without sign-up.
+
+## With or without the cloud
+
+The app uses the Ambientika cloud, like the Ambientika app on your phone: the units need their Wi-Fi connection and Homey needs internet access. A mode without the cloud does not exist here.
+
+For power users who want to be independent of our servers there is the [Ambientika Local App](https://github.com/ambientika-eu/ambientika-local-app): in its local mode the units talk directly to your home server, entirely without the cloud. Without the cloud it works with Home Assistant, Apple Home ([homebridge-ambientika](https://github.com/ambientika-eu/ambientika-mqtt-bridge/tree/main/homebridge-plugin)), ioBroker, Node-RED and Loxone.
 
 ## Requirements
 
