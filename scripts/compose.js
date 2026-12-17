@@ -199,7 +199,7 @@ write('drivers/ventilation/driver.compose.json', {
       options: {
         title: tr('loginTitle'),
         usernameLabel: tr('usernameLabel'),
-        usernamePlaceholder: { en: 'name@example.com' },
+        usernamePlaceholder: { en: 'name@example.com · mqtt://192.168.1.10' },
         passwordLabel: tr('passwordLabel'),
         passwordPlaceholder: { en: '••••••••' },
       },
@@ -214,7 +214,7 @@ write('drivers/ventilation/driver.compose.json', {
       options: {
         title: tr('loginTitle'),
         usernameLabel: tr('usernameLabel'),
-        usernamePlaceholder: { en: 'name@example.com' },
+        usernamePlaceholder: { en: 'name@example.com · mqtt://192.168.1.10' },
         passwordLabel: tr('passwordLabel'),
         passwordPlaceholder: { en: '••••••••' },
       },

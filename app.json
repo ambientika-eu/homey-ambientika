@@ -1526,7 +1526,7 @@
               "pl": "Adres e-mail"
             },
             "usernamePlaceholder": {
-              "en": "name@example.com"
+              "en": "name@example.com · mqtt://192.168.1.10"
             },
             "passwordLabel": {
               "en": "Password",
@@ -1584,7 +1584,7 @@
               "pl": "Adres e-mail"
             },
             "usernamePlaceholder": {
-              "en": "name@example.com"
+              "en": "name@example.com · mqtt://192.168.1.10"
             },
             "passwordLabel": {
               "en": "Password",
