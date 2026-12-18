@@ -118,16 +118,26 @@ for (const seed of [1, 2, 3, 4]) {
         if (!state.raw) return null;
         return capabilityValues(account.view(state));
       };
-      await until(
-        () => devices.every((d) => {
-          if (!d.available) return false;
-          const v = wanted(d);
-          if (!v || v.ambientika_operating_mode !== 'smart' || v.measure_temperature !== 20.5 || v.measure_humidity !== 48 || v.ambientika_filter_status !== 'good') return false;
-          return Object.entries(v).every(([cap, value]) => !d.hasCapability(cap) || cap.endsWith('.avg') || d.getCapabilityValue(cap) === value);
-        }),
-        15000,
-        `settling (seed ${seed})`,
-      );
+      const settled = (d) => {
+        if (!d.available) return false;
+        const v = wanted(d);
+        if (!v || v.ambientika_operating_mode !== 'smart' || v.measure_temperature !== 20.5 || v.measure_humidity !== 48 || v.ambientika_filter_status !== 'good') return false;
+        return Object.entries(v).every(([cap, value]) => !d.hasCapability(cap) || cap.endsWith('.avg') || d.getCapabilityValue(cap) === value);
+      };
+      try {
+        await until(() => devices.every(settled), 15000, `settling (seed ${seed})`);
+      } catch (e) {
+        // say which unit is stuck and where, so that a rare failure can be understood from the log
+        const stuck = devices.filter((d) => !settled(d)).map((d) => {
+          const serial = d.getData().id;
+          const state = account.stateOf(serial);
+          const v = wanted(d) || {};
+          const shown = Object.fromEntries(Object.keys(v).filter((cap) => d.hasCapability(cap)).map((cap) => [cap, d.getCapabilityValue(cap)]));
+          return { serial, available: d.available, role: d.getStore().role, cloud: fake.unit(serial), raw: state.raw, wanted: v, shown, errors: d.errors.slice(-3) };
+        });
+        e.message += ` after ${actions} actions - not settled: ${JSON.stringify(stuck)}`;
+        throw e;
+      }
       // no pending expectations, the roles are the ones the units report
       for (const d of devices) {
         const state = account.stateOf(d.getData().id);

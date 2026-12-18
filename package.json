@@ -16,7 +16,6 @@
   },
   "scripts": {
     "compose": "node scripts/compose.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js",
-    "lint": "node scripts/lint.js"
+    "test": "node --test --test-concurrency=1 test/*.test.js"
   }
 }
